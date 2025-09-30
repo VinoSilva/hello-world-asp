@@ -23,16 +23,16 @@ jobs:
 
       # Step 3: Restore NuGet dependencies
       - name: Restore dependencies
-        run: dotnet restore
+        run: dotnet restore hello-world-asp.sln
 
       # Step 4: Build the app in Release mode (optimized build)
       - name: Build
-        run: dotnet build --configuration Release --no-restore
+        run: dotnet build hello-world-asp.sln --configuration Release --no-restore
         # --no-restore means it will skip restoring since we already did it above
 
       # Step 5: Publish the app into a folder named "publish"
       - name: Publish
-        run: dotnet publish -c Release -o ./publish
+        run: dotnet publish HELLO-WORLD-ASP/hello-world-asp.sln -c Release -o ./publish
         # -c Release -> use Release configuration
         # -o ./publish -> put the published files in ./publish
 
@@ -41,7 +41,6 @@ jobs:
         uses: azure/webapps-deploy@v2
         with:
           app-name: vino-hello-world # Replace with your App Service name
-          slot-name: Production # You can change this to a staging slot if you have one
           publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
           # This secret contains the publish profile XML (downloaded from Azure Portal)
           # Stored in GitHub as a repo secret called AZURE_WEBAPP_PUBLISH_PROFILE
